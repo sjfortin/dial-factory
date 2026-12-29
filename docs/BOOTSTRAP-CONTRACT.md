@@ -1,4 +1,6 @@
-# Dial Factory v0 — approved bootstrap contract
+# Dial Factory v0 — approved bootstrap contract (historical)
+
+Historical record of the approved bootstrap scope and its initial model policy. The current worker model defaults are maintained in `factory/factory.json` and `factory/README.md`; this contract remains unchanged as bootstrap provenance.
 
 Human approved the Foreman's proposal in this conversation, then requested appropriate per-worker models to reduce cost for bounded work. Factory is the primary product. Do not implement Dial until this scaffold passes independent review and verification. DIAL-001 is the first product work item, separate from FACTORY-BOOTSTRAP.
 

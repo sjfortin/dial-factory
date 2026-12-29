@@ -39,9 +39,9 @@ NEXT = {
     "PARKED": {"TRIAGE", "CANCELLED"},
     "COMPLETE": set(), "CANCELLED": set(),
 }
-MODEL = {"Triage": ("gpt-6-luna", "medium"), "Spec": ("gpt-6-sol", "high"),
-         "Implement": ("gpt-6-sol", "medium"), "Review": ("gpt-6-astra", "medium"),
-         "Verify": ("gpt-6-luna", "medium")}
+MODEL = {"Triage": ("gpt-6-luna", "low"), "Spec": ("gpt-6-luna", "medium"),
+         "Implement": ("gpt-6-luna", "medium"), "Review": ("gpt-6-luna", "medium"),
+         "Verify": ("gpt-6-luna", "low")}
 ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$")
 COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$")
 

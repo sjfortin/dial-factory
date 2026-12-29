@@ -59,6 +59,28 @@ class FactoryTest(unittest.TestCase):
     def advance(self, state):
         return self.call(f.cmd_advance, id="TEST-1", state=state, terminal_failure_reason=None)
 
+    def test_worker_model_defaults_match_policy_and_dispatch_stays_explicit(self):
+        policy_path = Path(__file__).resolve().parents[1] / "factory.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        expected = {
+            "Triage": ("gpt-6-luna", "low"),
+            "Spec": ("gpt-6-luna", "medium"),
+            "Implement": ("gpt-6-luna", "medium"),
+            "Review": ("gpt-6-luna", "medium"),
+            "Verify": ("gpt-6-luna", "low"),
+        }
+        self.assertEqual(f.MODEL, expected)
+        for role, (model, reasoning) in expected.items():
+            self.assertEqual(policy["agents"][role]["model"], model)
+            self.assertEqual(policy["agents"][role]["reasoning"], reasoning)
+
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as raised:
+            f.main(["dispatch", "TEST-1", "Triage", "--agent", "worker"])
+        self.assertEqual(raised.exception.code, 2)
+        self.assertIn("--model", stderr.getvalue())
+        self.assertIn("--reasoning", stderr.getvalue())
+
     def triage(self, recommendation="IMPLEMENT"):
         self.advance("TRIAGE")
         run = self.dispatch("Triage")

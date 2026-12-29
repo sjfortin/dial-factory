@@ -1,4 +1,6 @@
-# Initial worker model selection
+# Initial worker model selection (historical)
+
+This records the initial bootstrap policy and evidence. The active starting defaults were later changed to gpt-6-luna/low for Triage and Verify and gpt-6-luna/medium for Spec, Implement, and Review. See `factory/factory.json` and `factory/README.md` for the current policy.
 
 Owner requested appropriate per-worker models to reduce cost on bounded work. These are starting hypotheses to measure, not proven optimal assignments.
 

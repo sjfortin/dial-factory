@@ -1,13 +1,13 @@
 # Factory CLI
 
-Run from any directory with `python3 /home/sam/Work/dial/factory/factory.py`. The CLI records real worker activity; it does not spawn workers. A Foreman should first use the harness collaboration tools with the model in `factory.json` and the matching role contract. Give each worker its packet and run ID. Use `followup_task` for revisions or record a replacement agent. Only the Foreman writes lifecycle records.
+Run from any directory with `python3 /home/sam/Work/dial/factory/factory.py`. The CLI records real worker activity; it does not spawn workers. Current starting defaults are gpt-6-luna/low for Triage and Verify and gpt-6-luna/medium for Spec, Implement, and Review. Foreman inherits the root model. Always pass explicit `--model` and `--reasoning` flags to `dispatch`; use the values in `factory.json` unless a documented escalation or task-specific choice justifies an override. Give each worker its packet and run ID. Use `followup_task` for revisions or record a replacement agent. Only the Foreman writes lifecycle records.
 
 For a new item, save a JSON array of nonempty acceptance criteria, then run:
 
 ```sh
 python3 factory/factory.py create DIAL-001 --title 'Prove live internet-radio playback inside ChatGPT MCP Apps UI' --objective 'Determine whether Dial can reliably play an HTTPS internet-radio stream from an MCP Apps UI inside ChatGPT.' --criteria-file /tmp/dial-001-criteria.json
 python3 factory/factory.py advance DIAL-001 TRIAGE
-python3 factory/factory.py dispatch DIAL-001 Triage --agent /root/dial_001_triage --model gpt-6-luna --reasoning medium --reason 'bounded repository and feasibility assessment'
+python3 factory/factory.py dispatch DIAL-001 Triage --agent /root/dial_001_triage --model gpt-6-luna --reasoning low --reason 'bounded repository and feasibility assessment'
 ```
 
 `dispatch` prints `run-...` and writes `packets/<run-id>.json`. After the real agent returns, save its structured report and record it:
