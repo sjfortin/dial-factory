@@ -5,7 +5,7 @@
     "Foreman": {"model": "inherited-root", "reasoning": "inherited"},
     "Triage": {"model": "gpt-6-luna", "reasoning": "low"},
     "Spec": {"model": "gpt-6-luna", "reasoning": "medium"},
-    "Implement": {"model": "gpt-6-luna", "reasoning": "medium"},
+    "Implement": {"model": "gpt-6-luna", "reasoning": "medium", "bootstrap_reasoning": "high"},
     "Review": {"model": "gpt-6-luna", "reasoning": "medium"},
     "Verify": {"model": "gpt-6-luna", "reasoning": "low"}
   },

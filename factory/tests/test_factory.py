@@ -73,6 +73,7 @@ class FactoryTest(unittest.TestCase):
         for role, (model, reasoning) in expected.items():
             self.assertEqual(policy["agents"][role]["model"], model)
             self.assertEqual(policy["agents"][role]["reasoning"], reasoning)
+        self.assertEqual(policy["agents"]["Implement"]["bootstrap_reasoning"], "high")
 
         stderr = io.StringIO()
         with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as raised:
