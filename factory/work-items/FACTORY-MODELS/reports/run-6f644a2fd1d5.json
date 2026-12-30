@@ -1,0 +1,24 @@
+{
+  "agent": "/root/verify",
+  "at": "2026-12-29T23:58:17+00:00",
+  "attempt": 2,
+  "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+  "criteria": [
+    {
+      "criterion": "All five workers default to gpt-6-luna with low effort for Triage and Verify and medium otherwise. Root inherited.",
+      "evidence": "factory.json assigns Foreman inherited-root/inherited; Triage gpt-6-luna/low; Spec gpt-6-luna/medium; Implement gpt-6-luna/medium; Review gpt-6-luna/medium; Verify gpt-6-luna/low. It separately retains Implement.bootstrap_reasoning=high. README describes the same routine defaults and limits the high override to bootstrap Implement dispatches.",
+      "method": "Inspected factory/factory.json and factory/README.md at the exact candidate; compared the role map with the packet criterion.",
+      "result": "PASS"
+    },
+    {
+      "criterion": "Active guidance and CLI defaults agree and factory tests pass.",
+      "evidence": "factory.py MODEL maps Triage and Verify to gpt-6-luna/low and Spec, Implement, Review to gpt-6-luna/medium, matching README and factory.json. All 14 factory tests passed, including test_worker_model_defaults_match_policy_and_dispatch_stays_explicit.",
+      "method": "Compared README routine defaults with factory/factory.py MODEL mapping and ran `python3 -m unittest discover -s factory/tests -v` from the exact candidate checkout.",
+      "result": "PASS"
+    }
+  ],
+  "overall": "PASS",
+  "role": "Verify",
+  "run_id": "run-6f644a2fd1d5",
+  "work_item": "FACTORY-MODELS"
+}

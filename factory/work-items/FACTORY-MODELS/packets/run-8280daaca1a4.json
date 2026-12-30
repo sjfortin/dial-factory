@@ -1,0 +1,41 @@
+{
+  "agent": "/root/review",
+  "candidate": {
+    "agent": "/root/resume",
+    "ambiguities": [],
+    "at": "2026-12-29T23:56:44+00:00",
+    "attempt": 2,
+    "blockers": [],
+    "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+    "change_summary": "Restored the explicit Implement bootstrap reasoning override at high while retaining routine Implement at gpt-6-luna/medium. Documented the bootstrap-only dispatch exception and added a policy assertion.",
+    "decisions": [
+      "Kept the CLI model defaults at the routine policy values; Foreman applies the bootstrap-only high effort from factory.json when dispatching bootstrap Implement work."
+    ],
+    "role": "Implement",
+    "run_id": "run-19e23f071fb9",
+    "tests": [
+      "python3 -m unittest discover -s factory/tests -v: PASS, 14 tests.",
+      "git diff --check: PASS."
+    ],
+    "work_item": "FACTORY-MODELS"
+  },
+  "contract": "factory/agents/review/agent.md",
+  "criteria": [
+    "All five workers default to gpt-6-luna with low effort for Triage and Verify and medium otherwise. Root inherited.",
+    "Active guidance and CLI defaults agree and factory tests pass."
+  ],
+  "harness_note": "Dispatch with real collaboration tool; this packet is not execution.",
+  "objective": "Use smallest tier for routine Dial workers per user request",
+  "requested_model": "gpt-6-luna",
+  "requested_reasoning": "medium",
+  "role": "Review",
+  "run_id": "run-8280daaca1a4",
+  "spec": {
+    "at": "2026-12-29T23:51:21+00:00",
+    "by": "Foreman",
+    "mode": "skipped",
+    "reason": "Bounded owner-directed model substitution"
+  },
+  "state": "REVIEWING",
+  "work_item": "FACTORY-MODELS"
+}

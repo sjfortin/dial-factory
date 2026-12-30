@@ -1,0 +1,42 @@
+{
+  "agent": "/root/archverify",
+  "at": "2026-12-30T00:09:23+00:00",
+  "attempt": 1,
+  "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+  "criteria": [
+    {
+      "criterion": "Make NTS archive browsing compact and easy to navigate at chat-card widths, with a bounded visible result page and reduced repeated per-row details.",
+      "evidence": "npm test passed all 58 tests. Chromium showed exactly 5 archive rows; document width was 345px at a 360px viewport, 485px at 500px, and 1185px at 1200px, with no horizontal overflow.",
+      "method": "Ran npm test and rendered the delivered discovery page and browser bundle in headless Chromium with five mocked archive rows at 500px and 1200px viewport widths.",
+      "result": "PASS"
+    },
+    {
+      "criterion": "Provide a clear route from a show episode list back to the prior search without losing query/results; distinguish shows and episodes and keep NTS links accessible.",
+      "evidence": "The 58-test suite passed, including Back/query preservation, show/episode labels, selected-item detail and NTS link checks. Rendered fixture retained the search query and five-row page at both sizes.",
+      "method": "Ran the candidate's delivered-script UI harness tests and inspected the rendered archive card markup at both viewport widths.",
+      "result": "PASS"
+    },
+    {
+      "criterion": "Keep the active player and explicit playback controls accessible without browsing/searching stopping or changing audio; coordinate cleanly with DIAL-013 pending-live-selection behavior.",
+      "evidence": "All 58 tests passed, including browsing without changing audio source or pause/play counts and pending selection behavior. At 500px and 1200px, the player section and toggle were visible; player top was 9px in the rendered fixture.",
+      "method": "Ran delivered-script UI harness tests and measured player/control visibility in the rendered archive page.",
+      "result": "PASS"
+    },
+    {
+      "criterion": "Preserve existing API request bounds, exact media/CSP policy, signed URL isolation, playback/seek/retry and stale-response guards.",
+      "evidence": "All 58 tests passed, covering bounded archive/API behavior, exact-origin media validation, unsafe manifest rejection, player retry/seek and stale-response protections. Candidate commit changes only factory metadata/tests; no product files changed in the candidate commit.",
+      "method": "Ran the full test suite on the exact candidate and checked the candidate's committed diff scope.",
+      "result": "PASS"
+    },
+    {
+      "criterion": "Independent Review and Verify use exact candidate and realistic rendered narrow/desktop checks; do not infer actual host rendering from source or a mock alone.",
+      "evidence": "The rendered page had no horizontal overflow at 360px (document width 345px) or 1200px (document width 1185px); five rows and player controls were present. This is a local browser render with mocked rows, not an actual ChatGPT host render.",
+      "method": "Verified HEAD equals candidate c4fc5beb2de9429fb20a101b568332ad97a37f2c; used local Chromium to render the delivered HTML and bundle with mocked archive rows at 500px and 1200px.",
+      "result": "PASS"
+    }
+  ],
+  "overall": "PASS",
+  "role": "Verify",
+  "run_id": "run-d916a7b71727",
+  "work_item": "DIAL-014"
+}

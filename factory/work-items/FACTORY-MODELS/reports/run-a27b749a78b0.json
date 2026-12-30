@@ -1,0 +1,21 @@
+{
+  "agent": "/root/resume",
+  "ambiguities": [],
+  "at": "2026-12-29T23:54:47+00:00",
+  "attempt": 1,
+  "blockers": [],
+  "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e",
+  "change_summary": "Changed all five worker starting defaults to gpt-6-luna, with low effort for Triage and Verify and medium effort for Spec, Implement, and Review. Marked bootstrap model policy documents as historical, updated active guidance, and added a test for policy alignment and explicit dispatch arguments.",
+  "decisions": [
+    "Kept Foreman on inherited root model.",
+    "Kept model and reasoning explicit on CLI dispatch; the README directs Foreman to pass the current policy values.",
+    "Read factory.json from the checked-in repository path in the policy test because the test suite replaces factory.ROOT with an isolated temporary repository."
+  ],
+  "role": "Implement",
+  "run_id": "run-a27b749a78b0",
+  "tests": [
+    "python3 -m unittest discover -s factory/tests -v: PASS, 14 tests.",
+    "git diff --check: PASS."
+  ],
+  "work_item": "FACTORY-MODELS"
+}

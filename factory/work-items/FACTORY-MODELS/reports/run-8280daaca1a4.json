@@ -1,0 +1,17 @@
+{
+  "agent": "/root/review",
+  "architecture": "The policy remains centralized in factory.json, with routine defaults mirrored in factory.py. The README explains the bootstrap exception while retaining explicit dispatch flags. The test asserts the routine role policy and bootstrap override.",
+  "at": "2026-12-29T23:57:14+00:00",
+  "attempt": 2,
+  "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+  "complexity": "The revision is small and keeps routine defaults distinct from the bootstrap exception.",
+  "correctness": "The revised diff addresses the prior finding. The bootstrap override is separate from the routine Implement default, and the README directs Foreman to apply it only to bootstrap Implement dispatches.",
+  "findings": [],
+  "recommendation": "ACCEPT",
+  "requirements": "The role criteria are met: factory.json and the CLI defaults assign gpt-6-luna to all five workers, with low reasoning for Triage and Verify and medium for Spec, Implement, and Review; Foreman remains inherited-root. Active README guidance matches. The bootstrap-only Implement high-reasoning exception is now restored and documented.",
+  "role": "Review",
+  "run_id": "run-8280daaca1a4",
+  "security": "No security issue found in the reviewed changes.",
+  "tests": "The revised test adds an assertion for Implement.bootstrap_reasoning=high. Implementer reports 14 factory tests and git diff --check passing; I did not rerun them.",
+  "work_item": "FACTORY-MODELS"
+}

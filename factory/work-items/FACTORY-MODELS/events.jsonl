@@ -1,0 +1,25 @@
+{"at": "2026-12-29T23:50:26+00:00", "kind": "created", "seq": 1, "title": "Reduce worker overhead"}
+{"at": "2026-12-29T23:50:27+00:00", "from_state": "INTAKE", "kind": "advanced", "seq": 2, "terminal_failure_reason": null, "to_state": "TRIAGE"}
+{"agent": "/root/tri", "at": "2026-12-29T23:50:27+00:00", "kind": "dispatched", "replaces": null, "requested_model": "gpt-6-luna", "requested_reasoning": "medium", "role": "Triage", "run_id": "run-11f4a2b7888d", "seq": 3}
+{"at": "2026-12-29T23:51:21+00:00", "attempt": null, "candidate_commit": null, "kind": "reported", "result": "IMPLEMENT", "role": "Triage", "run_id": "run-11f4a2b7888d", "seq": 4}
+{"at": "2026-12-29T23:51:21+00:00", "by": "Foreman", "kind": "spec_skipped", "reason": "Bounded owner-directed model substitution", "seq": 5}
+{"at": "2026-12-29T23:51:22+00:00", "from_state": "TRIAGE", "kind": "advanced", "seq": 6, "terminal_failure_reason": null, "to_state": "BUILDING"}
+{"agent": "/root/build", "at": "2026-12-29T23:51:22+00:00", "kind": "dispatched", "replaces": null, "requested_model": "gpt-6-luna", "requested_reasoning": "medium", "role": "Implement", "run_id": "run-45be75824844", "seq": 7}
+{"at": "2026-12-29T23:53:10+00:00", "kind": "run_closed", "reason": "Daemon restart lost agent after edits before commit and report", "result": "BLOCKED", "run_id": "run-45be75824844", "seq": 8}
+{"agent": "/root/resume", "at": "2026-12-29T23:53:10+00:00", "kind": "dispatched", "replaces": "run-45be75824844", "requested_model": "gpt-6-luna", "requested_reasoning": "medium", "role": "Implement", "run_id": "run-a27b749a78b0", "seq": 9}
+{"at": "2026-12-29T23:54:47+00:00", "attempt": 1, "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e", "kind": "reported", "result": "REPORTED", "role": "Implement", "run_id": "run-a27b749a78b0", "seq": 10}
+{"at": "2026-12-29T23:54:47+00:00", "from_state": "BUILDING", "kind": "advanced", "seq": 11, "terminal_failure_reason": null, "to_state": "REVIEWING"}
+{"agent": "/root/review", "at": "2026-12-29T23:54:48+00:00", "kind": "dispatched", "replaces": null, "requested_model": "gpt-6-luna", "requested_reasoning": "medium", "role": "Review", "run_id": "run-8de08e9e00b7", "seq": 12}
+{"at": "2026-12-29T23:55:38+00:00", "attempt": 1, "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e", "kind": "reported", "result": "REVISE", "role": "Review", "run_id": "run-8de08e9e00b7", "seq": 13}
+{"at": "2026-12-29T23:55:38+00:00", "from_state": "REVIEWING", "kind": "advanced", "seq": 14, "terminal_failure_reason": null, "to_state": "BUILDING"}
+{"agent": "/root/resume", "at": "2026-12-29T23:55:38+00:00", "kind": "dispatched", "replaces": null, "requested_model": "gpt-6-luna", "requested_reasoning": "medium", "role": "Implement", "run_id": "run-19e23f071fb9", "seq": 15}
+{"at": "2026-12-29T23:56:44+00:00", "attempt": 2, "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c", "kind": "reported", "result": "REPORTED", "role": "Implement", "run_id": "run-19e23f071fb9", "seq": 16}
+{"at": "2026-12-29T23:56:44+00:00", "from_state": "BUILDING", "kind": "advanced", "seq": 17, "terminal_failure_reason": null, "to_state": "REVIEWING"}
+{"agent": "/root/review", "at": "2026-12-29T23:56:44+00:00", "kind": "dispatched", "replaces": null, "requested_model": "gpt-6-luna", "requested_reasoning": "medium", "role": "Review", "run_id": "run-8280daaca1a4", "seq": 18}
+{"at": "2026-12-29T23:57:14+00:00", "attempt": 2, "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c", "kind": "reported", "result": "ACCEPT", "role": "Review", "run_id": "run-8280daaca1a4", "seq": 19}
+{"at": "2026-12-29T23:57:15+00:00", "from_state": "REVIEWING", "kind": "advanced", "seq": 20, "terminal_failure_reason": null, "to_state": "VERIFYING"}
+{"agent": "/root/verify", "at": "2026-12-29T23:57:15+00:00", "kind": "dispatched", "replaces": null, "requested_model": "gpt-6-luna", "requested_reasoning": "low", "role": "Verify", "run_id": "run-6f644a2fd1d5", "seq": 21}
+{"at": "2026-12-29T23:58:17+00:00", "attempt": 2, "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c", "kind": "reported", "result": "PASS", "role": "Verify", "run_id": "run-6f644a2fd1d5", "seq": 22}
+{"at": "2026-12-29T23:58:36+00:00", "from_state": "VERIFYING", "kind": "advanced", "seq": 23, "terminal_failure_reason": null, "to_state": "READY_FOR_HANDOFF"}
+{"at": "2026-12-29T23:58:37+00:00", "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c", "kind": "handoff", "result": "PASS", "seq": 24, "summary": "Five Luna workers. Bootstrap exception restored after review. 14 tests passed. Verify directly recorded its report in error, Foreman checked existing record.", "verification_run": "run-6f644a2fd1d5"}
+{"at": "2026-12-29T23:58:37+00:00", "from_state": "READY_FOR_HANDOFF", "kind": "advanced", "seq": 25, "terminal_failure_reason": null, "to_state": "COMPLETE"}

@@ -1,0 +1,24 @@
+{
+  "agent": "/root/review",
+  "architecture": "The change keeps the policy in factory.json, mirrors dispatch defaults in factory.py, and leaves explicit model/reasoning CLI arguments intact. Historical policy documents are clearly labeled and point readers to the active policy.",
+  "at": "2026-12-29T23:55:38+00:00",
+  "attempt": 1,
+  "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e",
+  "complexity": "The implementation is small and consistent. The policy override should be retained or replaced with an explicit documented bootstrap exception to avoid ambiguous dispatch guidance.",
+  "correctness": "The changed role defaults agree across factory.json, factory.py, and the README example. The bootstrap exception requirement is not satisfied: the Implement bootstrap override is deleted and the README does not mention an exception.",
+  "findings": [
+    {
+      "impact": "The change removes the only recorded higher-reasoning bootstrap exception and leaves the README with no exception guidance. This conflicts with the repository AGENTS.md instruction that the approved model policy and bootstrap exception are in both files, so a Foreman following current guidance may dispatch bootstrap Implement work at medium reasoning.",
+      "location": "factory/factory.json:7 and factory/README.md:3",
+      "requested_change": "Preserve an explicit bootstrap-specific reasoning override in factory.json and document how the Foreman applies it in factory/README.md, while keeping the routine Implement default at gpt-6-luna/medium; add or adjust a policy test to cover the exception.",
+      "severity": "major"
+    }
+  ],
+  "recommendation": "REVISE",
+  "requirements": "The role criteria are met: factory.json and the CLI defaults assign gpt-6-luna to all five workers, with low reasoning for Triage and Verify and medium for Spec, Implement, and Review; Foreman remains inherited-root. The active README guidance matches those values. However, the repository AGENTS.md also requires the bootstrap exception to be present in factory.json and factory/README.md, and this commit removes Implement.bootstrap_reasoning=high without documenting an alternative exception.",
+  "role": "Review",
+  "run_id": "run-8de08e9e00b7",
+  "security": "No security issue found in the reviewed changes.",
+  "tests": "The commit adds a focused test for all five defaults, policy alignment, and required explicit dispatch flags. Implementer reports 14 factory tests and git diff --check passing; I did not rerun them.",
+  "work_item": "FACTORY-MODELS"
+}

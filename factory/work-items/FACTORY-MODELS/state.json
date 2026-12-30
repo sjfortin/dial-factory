@@ -1,0 +1,553 @@
+{
+  "created_at": "2026-12-29T23:50:26+00:00",
+  "criteria": [
+    "All five workers default to gpt-6-luna with low effort for Triage and Verify and medium otherwise. Root inherited.",
+    "Active guidance and CLI defaults agree and factory tests pass."
+  ],
+  "events": [
+    {
+      "at": "2026-12-29T23:50:26+00:00",
+      "kind": "created",
+      "seq": 1,
+      "title": "Reduce worker overhead"
+    },
+    {
+      "at": "2026-12-29T23:50:27+00:00",
+      "from_state": "INTAKE",
+      "kind": "advanced",
+      "seq": 2,
+      "terminal_failure_reason": null,
+      "to_state": "TRIAGE"
+    },
+    {
+      "agent": "/root/tri",
+      "at": "2026-12-29T23:50:27+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Triage",
+      "run_id": "run-11f4a2b7888d",
+      "seq": 3
+    },
+    {
+      "at": "2026-12-29T23:51:21+00:00",
+      "attempt": null,
+      "candidate_commit": null,
+      "kind": "reported",
+      "result": "IMPLEMENT",
+      "role": "Triage",
+      "run_id": "run-11f4a2b7888d",
+      "seq": 4
+    },
+    {
+      "at": "2026-12-29T23:51:21+00:00",
+      "by": "Foreman",
+      "kind": "spec_skipped",
+      "reason": "Bounded owner-directed model substitution",
+      "seq": 5
+    },
+    {
+      "at": "2026-12-29T23:51:22+00:00",
+      "from_state": "TRIAGE",
+      "kind": "advanced",
+      "seq": 6,
+      "terminal_failure_reason": null,
+      "to_state": "BUILDING"
+    },
+    {
+      "agent": "/root/build",
+      "at": "2026-12-29T23:51:22+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Implement",
+      "run_id": "run-45be75824844",
+      "seq": 7
+    },
+    {
+      "at": "2026-12-29T23:53:10+00:00",
+      "kind": "run_closed",
+      "reason": "Daemon restart lost agent after edits before commit and report",
+      "result": "BLOCKED",
+      "run_id": "run-45be75824844",
+      "seq": 8
+    },
+    {
+      "agent": "/root/resume",
+      "at": "2026-12-29T23:53:10+00:00",
+      "kind": "dispatched",
+      "replaces": "run-45be75824844",
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Implement",
+      "run_id": "run-a27b749a78b0",
+      "seq": 9
+    },
+    {
+      "at": "2026-12-29T23:54:47+00:00",
+      "attempt": 1,
+      "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e",
+      "kind": "reported",
+      "result": "REPORTED",
+      "role": "Implement",
+      "run_id": "run-a27b749a78b0",
+      "seq": 10
+    },
+    {
+      "at": "2026-12-29T23:54:47+00:00",
+      "from_state": "BUILDING",
+      "kind": "advanced",
+      "seq": 11,
+      "terminal_failure_reason": null,
+      "to_state": "REVIEWING"
+    },
+    {
+      "agent": "/root/review",
+      "at": "2026-12-29T23:54:48+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Review",
+      "run_id": "run-8de08e9e00b7",
+      "seq": 12
+    },
+    {
+      "at": "2026-12-29T23:55:38+00:00",
+      "attempt": 1,
+      "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e",
+      "kind": "reported",
+      "result": "REVISE",
+      "role": "Review",
+      "run_id": "run-8de08e9e00b7",
+      "seq": 13
+    },
+    {
+      "at": "2026-12-29T23:55:38+00:00",
+      "from_state": "REVIEWING",
+      "kind": "advanced",
+      "seq": 14,
+      "terminal_failure_reason": null,
+      "to_state": "BUILDING"
+    },
+    {
+      "agent": "/root/resume",
+      "at": "2026-12-29T23:55:38+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Implement",
+      "run_id": "run-19e23f071fb9",
+      "seq": 15
+    },
+    {
+      "at": "2026-12-29T23:56:44+00:00",
+      "attempt": 2,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "reported",
+      "result": "REPORTED",
+      "role": "Implement",
+      "run_id": "run-19e23f071fb9",
+      "seq": 16
+    },
+    {
+      "at": "2026-12-29T23:56:44+00:00",
+      "from_state": "BUILDING",
+      "kind": "advanced",
+      "seq": 17,
+      "terminal_failure_reason": null,
+      "to_state": "REVIEWING"
+    },
+    {
+      "agent": "/root/review",
+      "at": "2026-12-29T23:56:44+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Review",
+      "run_id": "run-8280daaca1a4",
+      "seq": 18
+    },
+    {
+      "at": "2026-12-29T23:57:14+00:00",
+      "attempt": 2,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "reported",
+      "result": "ACCEPT",
+      "role": "Review",
+      "run_id": "run-8280daaca1a4",
+      "seq": 19
+    },
+    {
+      "at": "2026-12-29T23:57:15+00:00",
+      "from_state": "REVIEWING",
+      "kind": "advanced",
+      "seq": 20,
+      "terminal_failure_reason": null,
+      "to_state": "VERIFYING"
+    },
+    {
+      "agent": "/root/verify",
+      "at": "2026-12-29T23:57:15+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "low",
+      "role": "Verify",
+      "run_id": "run-6f644a2fd1d5",
+      "seq": 21
+    },
+    {
+      "at": "2026-12-29T23:58:17+00:00",
+      "attempt": 2,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "reported",
+      "result": "PASS",
+      "role": "Verify",
+      "run_id": "run-6f644a2fd1d5",
+      "seq": 22
+    },
+    {
+      "at": "2026-12-29T23:58:36+00:00",
+      "from_state": "VERIFYING",
+      "kind": "advanced",
+      "seq": 23,
+      "terminal_failure_reason": null,
+      "to_state": "READY_FOR_HANDOFF"
+    },
+    {
+      "at": "2026-12-29T23:58:37+00:00",
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "handoff",
+      "result": "PASS",
+      "seq": 24,
+      "summary": "Five Luna workers. Bootstrap exception restored after review. 14 tests passed. Verify directly recorded its report in error, Foreman checked existing record.",
+      "verification_run": "run-6f644a2fd1d5"
+    },
+    {
+      "at": "2026-12-29T23:58:37+00:00",
+      "from_state": "READY_FOR_HANDOFF",
+      "kind": "advanced",
+      "seq": 25,
+      "terminal_failure_reason": null,
+      "to_state": "COMPLETE"
+    }
+  ],
+  "final_result": "PASS",
+  "handoff": {
+    "at": "2026-12-29T23:58:37+00:00",
+    "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+    "result": "PASS",
+    "summary": "Five Luna workers. Bootstrap exception restored after review. 14 tests passed. Verify directly recorded its report in error, Foreman checked existing record.",
+    "verification_run": "run-6f644a2fd1d5"
+  },
+  "id": "FACTORY-MODELS",
+  "interventions": [],
+  "objective": "Use smallest tier for routine Dial workers per user request",
+  "reports": [
+    {
+      "agent": "/root/tri",
+      "at": "2026-12-29T23:51:21+00:00",
+      "complexity": "Low: a bounded policy/default and guidance alignment across configuration, CLI, docs, and tests. Existing explicit-model dispatch behavior should remain intact.",
+      "evidence": [
+        "The live factory.json policy currently assigns the larger gpt-6-sol model to Spec and Implement and gpt-6-astra to Review, so the requested all-worker Luna policy is not yet reflected there.",
+        "factory.py's MODEL mapping independently encodes the same old model choices, while README.md includes a stale Triage medium-effort dispatch example relative to the packet's low-effort criterion.",
+        "The packet defines the desired reasoning levels and root exception explicitly; no additional product behavior or user decision is needed to implement this bounded policy alignment.",
+        "The bootstrap contract retains a documented Luna-to-Sol escalation for ambiguous evidence or repeated reasoning failure; implementation should preserve that rule and record escalation rationale/context if used."
+      ],
+      "open_questions": [],
+      "recommendation": "IMPLEMENT",
+      "relevant_code": [
+        "factory/factory.json: Triage and Verify are gpt-6-luna/medium, Spec is gpt-6-sol/high, Implement is gpt-6-sol/medium (bootstrap high), and Review is gpt-6-astra/medium.",
+        "factory/factory.py: MODEL at lines 42-44 duplicates these current defaults; dispatch requires explicit model/reasoning arguments.",
+        "factory/README.md: dispatch example at line 10 currently specifies Triage gpt-6-luna/medium.",
+        "factory/agents/{triage,spec,implement,review,verify}/agent.md and factory/tests/test_factory.py are active guidance and regression-check locations implicated by packet criteria.",
+        "factory/work-items/FACTORY-MODELS/packets/run-11f4a2b7888d.json: acceptance criteria require gpt-6-luna for all five workers, low effort for Triage and Verify, medium otherwise, root inherited, and alignment of active guidance/CLI defaults with passing factory tests."
+      ],
+      "risks": [
+        "Lower defaults may be insufficient for an unusually ambiguous or complex worker task; preserve the documented explicit escalation path and do not promote automatically.",
+        "If tests only assert CLI behavior, policy drift in factory.json or role guidance could remain; cover the stated cross-file agreement criterion.",
+        "Root is inherited and cannot be switched by the Foreman; do not include root in the Luna defaults."
+      ],
+      "role": "Triage",
+      "run_id": "run-11f4a2b7888d",
+      "scope": "Read-only triage of the requested routine-worker model defaults. Assess the exact acceptance criteria in the dispatched packet against active factory policy, role guidance, CLI defaults, and existing tests; do not modify files.",
+      "work_item": "FACTORY-MODELS"
+    },
+    {
+      "agent": "/root/resume",
+      "ambiguities": [],
+      "at": "2026-12-29T23:54:47+00:00",
+      "attempt": 1,
+      "blockers": [],
+      "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e",
+      "change_summary": "Changed all five worker starting defaults to gpt-6-luna, with low effort for Triage and Verify and medium effort for Spec, Implement, and Review. Marked bootstrap model policy documents as historical, updated active guidance, and added a test for policy alignment and explicit dispatch arguments.",
+      "decisions": [
+        "Kept Foreman on inherited root model.",
+        "Kept model and reasoning explicit on CLI dispatch; the README directs Foreman to pass the current policy values.",
+        "Read factory.json from the checked-in repository path in the policy test because the test suite replaces factory.ROOT with an isolated temporary repository."
+      ],
+      "role": "Implement",
+      "run_id": "run-a27b749a78b0",
+      "tests": [
+        "python3 -m unittest discover -s factory/tests -v: PASS, 14 tests.",
+        "git diff --check: PASS."
+      ],
+      "work_item": "FACTORY-MODELS"
+    },
+    {
+      "agent": "/root/review",
+      "architecture": "The change keeps the policy in factory.json, mirrors dispatch defaults in factory.py, and leaves explicit model/reasoning CLI arguments intact. Historical policy documents are clearly labeled and point readers to the active policy.",
+      "at": "2026-12-29T23:55:38+00:00",
+      "attempt": 1,
+      "candidate_commit": "9746a939f15efbf7c9e10e2625667a091dc6a22e",
+      "complexity": "The implementation is small and consistent. The policy override should be retained or replaced with an explicit documented bootstrap exception to avoid ambiguous dispatch guidance.",
+      "correctness": "The changed role defaults agree across factory.json, factory.py, and the README example. The bootstrap exception requirement is not satisfied: the Implement bootstrap override is deleted and the README does not mention an exception.",
+      "findings": [
+        {
+          "impact": "The change removes the only recorded higher-reasoning bootstrap exception and leaves the README with no exception guidance. This conflicts with the repository AGENTS.md instruction that the approved model policy and bootstrap exception are in both files, so a Foreman following current guidance may dispatch bootstrap Implement work at medium reasoning.",
+          "location": "factory/factory.json:7 and factory/README.md:3",
+          "requested_change": "Preserve an explicit bootstrap-specific reasoning override in factory.json and document how the Foreman applies it in factory/README.md, while keeping the routine Implement default at gpt-6-luna/medium; add or adjust a policy test to cover the exception.",
+          "severity": "major"
+        }
+      ],
+      "recommendation": "REVISE",
+      "requirements": "The role criteria are met: factory.json and the CLI defaults assign gpt-6-luna to all five workers, with low reasoning for Triage and Verify and medium for Spec, Implement, and Review; Foreman remains inherited-root. The active README guidance matches those values. However, the repository AGENTS.md also requires the bootstrap exception to be present in factory.json and factory/README.md, and this commit removes Implement.bootstrap_reasoning=high without documenting an alternative exception.",
+      "role": "Review",
+      "run_id": "run-8de08e9e00b7",
+      "security": "No security issue found in the reviewed changes.",
+      "tests": "The commit adds a focused test for all five defaults, policy alignment, and required explicit dispatch flags. Implementer reports 14 factory tests and git diff --check passing; I did not rerun them.",
+      "work_item": "FACTORY-MODELS"
+    },
+    {
+      "agent": "/root/resume",
+      "ambiguities": [],
+      "at": "2026-12-29T23:56:44+00:00",
+      "attempt": 2,
+      "blockers": [],
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "change_summary": "Restored the explicit Implement bootstrap reasoning override at high while retaining routine Implement at gpt-6-luna/medium. Documented the bootstrap-only dispatch exception and added a policy assertion.",
+      "decisions": [
+        "Kept the CLI model defaults at the routine policy values; Foreman applies the bootstrap-only high effort from factory.json when dispatching bootstrap Implement work."
+      ],
+      "role": "Implement",
+      "run_id": "run-19e23f071fb9",
+      "tests": [
+        "python3 -m unittest discover -s factory/tests -v: PASS, 14 tests.",
+        "git diff --check: PASS."
+      ],
+      "work_item": "FACTORY-MODELS"
+    },
+    {
+      "agent": "/root/review",
+      "architecture": "The policy remains centralized in factory.json, with routine defaults mirrored in factory.py. The README explains the bootstrap exception while retaining explicit dispatch flags. The test asserts the routine role policy and bootstrap override.",
+      "at": "2026-12-29T23:57:14+00:00",
+      "attempt": 2,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "complexity": "The revision is small and keeps routine defaults distinct from the bootstrap exception.",
+      "correctness": "The revised diff addresses the prior finding. The bootstrap override is separate from the routine Implement default, and the README directs Foreman to apply it only to bootstrap Implement dispatches.",
+      "findings": [],
+      "recommendation": "ACCEPT",
+      "requirements": "The role criteria are met: factory.json and the CLI defaults assign gpt-6-luna to all five workers, with low reasoning for Triage and Verify and medium for Spec, Implement, and Review; Foreman remains inherited-root. Active README guidance matches. The bootstrap-only Implement high-reasoning exception is now restored and documented.",
+      "role": "Review",
+      "run_id": "run-8280daaca1a4",
+      "security": "No security issue found in the reviewed changes.",
+      "tests": "The revised test adds an assertion for Implement.bootstrap_reasoning=high. Implementer reports 14 factory tests and git diff --check passing; I did not rerun them.",
+      "work_item": "FACTORY-MODELS"
+    },
+    {
+      "agent": "/root/verify",
+      "at": "2026-12-29T23:58:17+00:00",
+      "attempt": 2,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "criteria": [
+        {
+          "criterion": "All five workers default to gpt-6-luna with low effort for Triage and Verify and medium otherwise. Root inherited.",
+          "evidence": "factory.json assigns Foreman inherited-root/inherited; Triage gpt-6-luna/low; Spec gpt-6-luna/medium; Implement gpt-6-luna/medium; Review gpt-6-luna/medium; Verify gpt-6-luna/low. It separately retains Implement.bootstrap_reasoning=high. README describes the same routine defaults and limits the high override to bootstrap Implement dispatches.",
+          "method": "Inspected factory/factory.json and factory/README.md at the exact candidate; compared the role map with the packet criterion.",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Active guidance and CLI defaults agree and factory tests pass.",
+          "evidence": "factory.py MODEL maps Triage and Verify to gpt-6-luna/low and Spec, Implement, Review to gpt-6-luna/medium, matching README and factory.json. All 14 factory tests passed, including test_worker_model_defaults_match_policy_and_dispatch_stays_explicit.",
+          "method": "Compared README routine defaults with factory/factory.py MODEL mapping and ran `python3 -m unittest discover -s factory/tests -v` from the exact candidate checkout.",
+          "result": "PASS"
+        }
+      ],
+      "overall": "PASS",
+      "role": "Verify",
+      "run_id": "run-6f644a2fd1d5",
+      "work_item": "FACTORY-MODELS"
+    }
+  ],
+  "resume_stage": null,
+  "runs": [
+    {
+      "agent": "/root/tri",
+      "attempt": null,
+      "cost": null,
+      "duration_seconds": 54,
+      "ended_at": "2026-12-29T23:51:21+00:00",
+      "harness": "current-collaboration",
+      "id": "run-11f4a2b7888d",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "IMPLEMENT",
+      "retry_of": null,
+      "role": "Triage",
+      "selection_reason": "bounded policy change",
+      "started_at": "2026-12-29T23:50:27+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/build",
+      "attempt": null,
+      "cost": null,
+      "duration_seconds": 108,
+      "ended_at": "2026-12-29T23:53:10+00:00",
+      "harness": "current-collaboration",
+      "id": "run-45be75824844",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "BLOCKED",
+      "retry_of": null,
+      "role": "Implement",
+      "selection_reason": "Owner requested small workers",
+      "started_at": "2026-12-29T23:51:22+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/resume",
+      "attempt": null,
+      "cost": null,
+      "duration_seconds": 97,
+      "ended_at": "2026-12-29T23:54:47+00:00",
+      "harness": "current-collaboration",
+      "id": "run-a27b749a78b0",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": "run-45be75824844",
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "REPORTED",
+      "retry_of": null,
+      "role": "Implement",
+      "selection_reason": "Recover pending edits from disk after context loss",
+      "started_at": "2026-12-29T23:53:10+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/review",
+      "attempt": 1,
+      "cost": null,
+      "duration_seconds": 50,
+      "ended_at": "2026-12-29T23:55:38+00:00",
+      "harness": "current-collaboration",
+      "id": "run-8de08e9e00b7",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "REVISE",
+      "retry_of": null,
+      "role": "Review",
+      "selection_reason": "Small worker per owner policy for independent Review",
+      "started_at": "2026-12-29T23:54:48+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/resume",
+      "attempt": null,
+      "cost": null,
+      "duration_seconds": 66,
+      "ended_at": "2026-12-29T23:56:44+00:00",
+      "harness": "current-collaboration",
+      "id": "run-19e23f071fb9",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "REPORTED",
+      "retry_of": null,
+      "role": "Implement",
+      "selection_reason": "Small worker per owner policy for independent Implement",
+      "started_at": "2026-12-29T23:55:38+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/review",
+      "attempt": 2,
+      "cost": null,
+      "duration_seconds": 30,
+      "ended_at": "2026-12-29T23:57:14+00:00",
+      "harness": "current-collaboration",
+      "id": "run-8280daaca1a4",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "ACCEPT",
+      "retry_of": null,
+      "role": "Review",
+      "selection_reason": "Small worker per owner policy for independent Review",
+      "started_at": "2026-12-29T23:56:44+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/verify",
+      "attempt": 2,
+      "cost": null,
+      "duration_seconds": 62,
+      "ended_at": "2026-12-29T23:58:17+00:00",
+      "harness": "current-collaboration",
+      "id": "run-6f644a2fd1d5",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "low",
+      "result": "PASS",
+      "retry_of": null,
+      "role": "Verify",
+      "selection_reason": "Small worker per owner policy for independent Verify",
+      "started_at": "2026-12-29T23:57:15+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    }
+  ],
+  "spec": {
+    "at": "2026-12-29T23:51:21+00:00",
+    "by": "Foreman",
+    "mode": "skipped",
+    "reason": "Bounded owner-directed model substitution"
+  },
+  "state": "COMPLETE",
+  "title": "Reduce worker overhead",
+  "updated_at": "2026-12-29T23:58:37+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "agent": "/root/resume",
+  "ambiguities": [],
+  "at": "2026-12-29T23:56:44+00:00",
+  "attempt": 2,
+  "blockers": [],
+  "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+  "change_summary": "Restored the explicit Implement bootstrap reasoning override at high while retaining routine Implement at gpt-6-luna/medium. Documented the bootstrap-only dispatch exception and added a policy assertion.",
+  "decisions": [
+    "Kept the CLI model defaults at the routine policy values; Foreman applies the bootstrap-only high effort from factory.json when dispatching bootstrap Implement work."
+  ],
+  "role": "Implement",
+  "run_id": "run-19e23f071fb9",
+  "tests": [
+    "python3 -m unittest discover -s factory/tests -v: PASS, 14 tests.",
+    "git diff --check: PASS."
+  ],
+  "work_item": "FACTORY-MODELS"
+}

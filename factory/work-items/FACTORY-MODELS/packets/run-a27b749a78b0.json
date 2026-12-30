@@ -1,0 +1,23 @@
+{
+  "agent": "/root/resume",
+  "candidate": null,
+  "contract": "factory/agents/implement/agent.md",
+  "criteria": [
+    "All five workers default to gpt-6-luna with low effort for Triage and Verify and medium otherwise. Root inherited.",
+    "Active guidance and CLI defaults agree and factory tests pass."
+  ],
+  "harness_note": "Dispatch with real collaboration tool; this packet is not execution.",
+  "objective": "Use smallest tier for routine Dial workers per user request",
+  "requested_model": "gpt-6-luna",
+  "requested_reasoning": "medium",
+  "role": "Implement",
+  "run_id": "run-a27b749a78b0",
+  "spec": {
+    "at": "2026-12-29T23:51:21+00:00",
+    "by": "Foreman",
+    "mode": "skipped",
+    "reason": "Bounded owner-directed model substitution"
+  },
+  "state": "BUILDING",
+  "work_item": "FACTORY-MODELS"
+}

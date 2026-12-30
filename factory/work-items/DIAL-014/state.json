@@ -68,10 +68,128 @@
       "role": "Implement",
       "run_id": "run-3ccf814f5448",
       "seq": 7
+    },
+    {
+      "at": "2026-12-29T23:58:37+00:00",
+      "kind": "run_closed",
+      "reason": "Prior worker ran out of tokens before report per b4210c4. Context unavailable.",
+      "result": "BLOCKED",
+      "run_id": "run-3ccf814f5448",
+      "seq": 8
+    },
+    {
+      "agent": "/root/archive",
+      "at": "2026-12-29T23:58:38+00:00",
+      "kind": "dispatched",
+      "replaces": "run-3ccf814f5448",
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Implement",
+      "run_id": "run-f60436e44bf9",
+      "seq": 9
+    },
+    {
+      "at": "2026-12-30T00:00:00+00:00",
+      "attempt": 1,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "reported",
+      "result": "REPORTED",
+      "role": "Implement",
+      "run_id": "run-f60436e44bf9",
+      "seq": 10
+    },
+    {
+      "at": "2026-12-30T00:00:00+00:00",
+      "from_state": "BUILDING",
+      "kind": "advanced",
+      "seq": 11,
+      "terminal_failure_reason": null,
+      "to_state": "REVIEWING"
+    },
+    {
+      "agent": "/root/archreview",
+      "at": "2026-12-30T00:00:00+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "role": "Review",
+      "run_id": "run-2cda61af7098",
+      "seq": 12
+    },
+    {
+      "at": "2026-12-30T00:01:13+00:00",
+      "attempt": 1,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "reported",
+      "result": "ACCEPT",
+      "role": "Review",
+      "run_id": "run-2cda61af7098",
+      "seq": 13
+    },
+    {
+      "at": "2026-12-30T00:01:14+00:00",
+      "from_state": "REVIEWING",
+      "kind": "advanced",
+      "seq": 14,
+      "terminal_failure_reason": null,
+      "to_state": "VERIFYING"
+    },
+    {
+      "agent": "/root/archverify",
+      "at": "2026-12-30T00:01:14+00:00",
+      "kind": "dispatched",
+      "replaces": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "low",
+      "role": "Verify",
+      "run_id": "run-d916a7b71727",
+      "seq": 15
+    },
+    {
+      "at": "2026-12-30T00:09:23+00:00",
+      "attempt": 1,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "reported",
+      "result": "PASS",
+      "role": "Verify",
+      "run_id": "run-d916a7b71727",
+      "seq": 16
+    },
+    {
+      "at": "2026-12-30T00:09:23+00:00",
+      "from_state": "VERIFYING",
+      "kind": "advanced",
+      "seq": 17,
+      "terminal_failure_reason": null,
+      "to_state": "READY_FOR_HANDOFF"
+    },
+    {
+      "at": "2026-12-30T00:09:23+00:00",
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "kind": "handoff",
+      "result": "PASS",
+      "seq": 18,
+      "summary": "Recovered compact NTS archive candidate. 58 tests passed. Chromium with mock rows at 360 and 1200px showed five rows and controls without horizontal overflow. Actual ChatGPT and Android still need rollout and QA.",
+      "verification_run": "run-d916a7b71727"
+    },
+    {
+      "at": "2026-12-30T00:09:23+00:00",
+      "from_state": "READY_FOR_HANDOFF",
+      "kind": "advanced",
+      "seq": 19,
+      "terminal_failure_reason": null,
+      "to_state": "COMPLETE"
     }
   ],
-  "final_result": null,
-  "handoff": null,
+  "final_result": "PASS",
+  "handoff": {
+    "at": "2026-12-30T00:09:23+00:00",
+    "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+    "result": "PASS",
+    "summary": "Recovered compact NTS archive candidate. 58 tests passed. Chromium with mock rows at 360 and 1200px showed five rows and controls without horizontal overflow. Actual ChatGPT and Android still need rollout and QA.",
+    "verification_run": "run-d916a7b71727"
+  },
   "id": "DIAL-014",
   "interventions": [],
   "objective": "Respond to owner host feedback: archive search works but layout is too long. Reduce visible density, add clear search/show navigation and keep player controls easy to reach without changing media trust or API scope.",
@@ -108,6 +226,88 @@
       "scope": "Read-only investigation of archive result density, show-to-episode navigation, and player reachability. No production or lifecycle files were edited.",
       "spec_skip_reason": "The request describes a bounded routine polish and the dispatch gives measurable behaviors: show about five rows at once, provide local paging, preserve query/results on Back, keep NTS links accessible through selected-item details, and keep shared playback controls usable without browse/search changing audio. These choices can be implemented without a new provider, media policy, or API behavior. Validate the page size and navigation on narrow chat-card and desktop layouts.",
       "work_item": "DIAL-014"
+    },
+    {
+      "agent": "/root/archive",
+      "ambiguities": [
+        "Criterion requiring realistic rendered narrow and desktop checks needs independent Review/Verify; npm test exercises a simulated delivered-script UI harness, not actual ChatGPT host rendering."
+      ],
+      "at": "2026-12-30T00:00:00+00:00",
+      "attempt": 1,
+      "blockers": [],
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "change_summary": "Adopted the existing DIAL-014 archive browsing implementation already present in HEAD. It provides five-row local pagination, search-preserving Back navigation from show episodes, selected-item details and NTS links, and keeps browsing from changing audio.",
+      "decisions": [
+        "No production edits were needed: production files at HEAD match b4210c4, and there are no production changes from b4210c4 to HEAD.",
+        "The current HEAD is the candidate because it contains the recovered implementation and passes the project test suite."
+      ],
+      "role": "Implement",
+      "run_id": "run-f60436e44bf9",
+      "tests": [
+        "npm test: PASS; TypeScript build succeeded and all 58 Node tests passed, including delivered-script UI harness checks for five-row paging, page navigation, search/show Back preservation, selected-item details, NTS link availability, stale show-response handling, and unchanged audio source/play/pause counts.",
+        "git diff --check b4210c4..HEAD: PASS; no whitespace errors.",
+        "git status shows no modified production files."
+      ],
+      "work_item": "DIAL-014"
+    },
+    {
+      "agent": "/root/archreview",
+      "architecture": "The archive view keeps separate in-memory search and episode result sets and page indices. It reuses bounded server results and validates NTS aliases and exact URLs before rendering. The shared player and media resolution paths remain separate from browsing.",
+      "at": "2026-12-30T00:01:13+00:00",
+      "attempt": 1,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "complexity": "The state additions are small and localized to archive browsing. Separate search and episode pages preserve the prior search context without introducing new dependencies or API scope.",
+      "correctness": "Inspected the product diff from 59b8928 through the exact candidate. Pagination bounds rendered rows to five; stale show responses are guarded by archiveSerial; Back restores search state; browsing actions do not mutate audio. No code defect found in the reviewed scope.",
+      "findings": [],
+      "recommendation": "ACCEPT",
+      "requirements": "The candidate implements five-row local pagination, compact result rows, show/episode distinction, selected-item details, NTS links, and Back navigation that retains the search query and page. Search and show navigation do not call player selection or playback controls. Real host rendering remains for Verify.",
+      "role": "Review",
+      "run_id": "run-2cda61af7098",
+      "security": "NTS results are rendered with textContent; safeItem constrains aliases and requires the exact https://www.nts.live URL shape. No media-origin, CSP, signed-URL, or API-bound changes were found in the DIAL-014 archive UI changes.",
+      "tests": "Inspected the candidate's added delivered-script harness coverage for pagination, Back preservation, stale show responses, details, NTS links, and unchanged audio source/play/pause counts. I did not independently run tests. Verify must supply the required realistic narrow and desktop render evidence.",
+      "work_item": "DIAL-014"
+    },
+    {
+      "agent": "/root/archverify",
+      "at": "2026-12-30T00:09:23+00:00",
+      "attempt": 1,
+      "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+      "criteria": [
+        {
+          "criterion": "Make NTS archive browsing compact and easy to navigate at chat-card widths, with a bounded visible result page and reduced repeated per-row details.",
+          "evidence": "npm test passed all 58 tests. Chromium showed exactly 5 archive rows; document width was 345px at a 360px viewport, 485px at 500px, and 1185px at 1200px, with no horizontal overflow.",
+          "method": "Ran npm test and rendered the delivered discovery page and browser bundle in headless Chromium with five mocked archive rows at 500px and 1200px viewport widths.",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Provide a clear route from a show episode list back to the prior search without losing query/results; distinguish shows and episodes and keep NTS links accessible.",
+          "evidence": "The 58-test suite passed, including Back/query preservation, show/episode labels, selected-item detail and NTS link checks. Rendered fixture retained the search query and five-row page at both sizes.",
+          "method": "Ran the candidate's delivered-script UI harness tests and inspected the rendered archive card markup at both viewport widths.",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Keep the active player and explicit playback controls accessible without browsing/searching stopping or changing audio; coordinate cleanly with DIAL-013 pending-live-selection behavior.",
+          "evidence": "All 58 tests passed, including browsing without changing audio source or pause/play counts and pending selection behavior. At 500px and 1200px, the player section and toggle were visible; player top was 9px in the rendered fixture.",
+          "method": "Ran delivered-script UI harness tests and measured player/control visibility in the rendered archive page.",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Preserve existing API request bounds, exact media/CSP policy, signed URL isolation, playback/seek/retry and stale-response guards.",
+          "evidence": "All 58 tests passed, covering bounded archive/API behavior, exact-origin media validation, unsafe manifest rejection, player retry/seek and stale-response protections. Candidate commit changes only factory metadata/tests; no product files changed in the candidate commit.",
+          "method": "Ran the full test suite on the exact candidate and checked the candidate's committed diff scope.",
+          "result": "PASS"
+        },
+        {
+          "criterion": "Independent Review and Verify use exact candidate and realistic rendered narrow/desktop checks; do not infer actual host rendering from source or a mock alone.",
+          "evidence": "The rendered page had no horizontal overflow at 360px (document width 345px) or 1200px (document width 1185px); five rows and player controls were present. This is a local browser render with mocked rows, not an actual ChatGPT host render.",
+          "method": "Verified HEAD equals candidate c4fc5beb2de9429fb20a101b568332ad97a37f2c; used local Chromium to render the delivered HTML and bundle with mocked archive rows at 500px and 1200px.",
+          "result": "PASS"
+        }
+      ],
+      "overall": "PASS",
+      "role": "Verify",
+      "run_id": "run-d916a7b71727",
+      "work_item": "DIAL-014"
     }
   ],
   "resume_stage": null,
@@ -138,8 +338,8 @@
       "agent": "/root/dial014_implement",
       "attempt": null,
       "cost": null,
-      "duration_seconds": null,
-      "ended_at": null,
+      "duration_seconds": 3197547,
+      "ended_at": "2026-12-29T23:58:37+00:00",
       "harness": "current-collaboration",
       "id": "run-3ccf814f5448",
       "input_tokens": null,
@@ -148,12 +348,78 @@
       "reported_model": null,
       "requested_model": "gpt-6-sol",
       "requested_reasoning": "medium",
-      "result": null,
+      "result": "BLOCKED",
       "retry_of": null,
       "role": "Implement",
       "selection_reason": "Implement bounded compact archive pages, retained search/show navigation and selected details atop checked NTS selection fix",
       "started_at": "2026-11-22T23:46:10+00:00",
-      "status": "RUNNING",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/archive",
+      "attempt": null,
+      "cost": null,
+      "duration_seconds": 82,
+      "ended_at": "2026-12-30T00:00:00+00:00",
+      "harness": "current-collaboration",
+      "id": "run-f60436e44bf9",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": "run-3ccf814f5448",
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "REPORTED",
+      "retry_of": null,
+      "role": "Implement",
+      "selection_reason": "Recover b4210c4 from Git using updated small worker policy",
+      "started_at": "2026-12-29T23:58:38+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/archreview",
+      "attempt": 1,
+      "cost": null,
+      "duration_seconds": 73,
+      "ended_at": "2026-12-30T00:01:13+00:00",
+      "harness": "current-collaboration",
+      "id": "run-2cda61af7098",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "medium",
+      "result": "ACCEPT",
+      "retry_of": null,
+      "role": "Review",
+      "selection_reason": "Small worker per owner policy for independent Review",
+      "started_at": "2026-12-30T00:00:00+00:00",
+      "status": "FINISHED",
+      "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
+    },
+    {
+      "agent": "/root/archverify",
+      "attempt": 1,
+      "cost": null,
+      "duration_seconds": 489,
+      "ended_at": "2026-12-30T00:09:23+00:00",
+      "harness": "current-collaboration",
+      "id": "run-d916a7b71727",
+      "input_tokens": null,
+      "output_tokens": null,
+      "replaces": null,
+      "reported_model": null,
+      "requested_model": "gpt-6-luna",
+      "requested_reasoning": "low",
+      "result": "PASS",
+      "retry_of": null,
+      "role": "Verify",
+      "selection_reason": "Small worker per owner policy for independent Verify",
+      "started_at": "2026-12-30T00:01:14+00:00",
+      "status": "FINISHED",
       "unavailable_reason": "collaboration harness does not expose per-worker usage or billing"
     }
   ],
@@ -163,7 +429,7 @@
     "mode": "skipped",
     "reason": "Owner requests bounded cleanup of functioning archive UI. Concrete criteria and triage define five-row local pagination, search/show Back navigation and selected-item details; no new API/media/trust scope or broad design change."
   },
-  "state": "BUILDING",
+  "state": "COMPLETE",
   "title": "Make NTS archive browsing compact and navigable",
-  "updated_at": "2026-11-22T23:46:10+00:00"
+  "updated_at": "2026-12-30T00:09:23+00:00"
 }

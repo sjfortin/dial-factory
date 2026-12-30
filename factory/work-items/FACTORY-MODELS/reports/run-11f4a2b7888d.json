@@ -1,0 +1,29 @@
+{
+  "agent": "/root/tri",
+  "at": "2026-12-29T23:51:21+00:00",
+  "complexity": "Low: a bounded policy/default and guidance alignment across configuration, CLI, docs, and tests. Existing explicit-model dispatch behavior should remain intact.",
+  "evidence": [
+    "The live factory.json policy currently assigns the larger gpt-6-sol model to Spec and Implement and gpt-6-astra to Review, so the requested all-worker Luna policy is not yet reflected there.",
+    "factory.py's MODEL mapping independently encodes the same old model choices, while README.md includes a stale Triage medium-effort dispatch example relative to the packet's low-effort criterion.",
+    "The packet defines the desired reasoning levels and root exception explicitly; no additional product behavior or user decision is needed to implement this bounded policy alignment.",
+    "The bootstrap contract retains a documented Luna-to-Sol escalation for ambiguous evidence or repeated reasoning failure; implementation should preserve that rule and record escalation rationale/context if used."
+  ],
+  "open_questions": [],
+  "recommendation": "IMPLEMENT",
+  "relevant_code": [
+    "factory/factory.json: Triage and Verify are gpt-6-luna/medium, Spec is gpt-6-sol/high, Implement is gpt-6-sol/medium (bootstrap high), and Review is gpt-6-astra/medium.",
+    "factory/factory.py: MODEL at lines 42-44 duplicates these current defaults; dispatch requires explicit model/reasoning arguments.",
+    "factory/README.md: dispatch example at line 10 currently specifies Triage gpt-6-luna/medium.",
+    "factory/agents/{triage,spec,implement,review,verify}/agent.md and factory/tests/test_factory.py are active guidance and regression-check locations implicated by packet criteria.",
+    "factory/work-items/FACTORY-MODELS/packets/run-11f4a2b7888d.json: acceptance criteria require gpt-6-luna for all five workers, low effort for Triage and Verify, medium otherwise, root inherited, and alignment of active guidance/CLI defaults with passing factory tests."
+  ],
+  "risks": [
+    "Lower defaults may be insufficient for an unusually ambiguous or complex worker task; preserve the documented explicit escalation path and do not promote automatically.",
+    "If tests only assert CLI behavior, policy drift in factory.json or role guidance could remain; cover the stated cross-file agreement criterion.",
+    "Root is inherited and cannot be switched by the Foreman; do not include root in the Luna defaults."
+  ],
+  "role": "Triage",
+  "run_id": "run-11f4a2b7888d",
+  "scope": "Read-only triage of the requested routine-worker model defaults. Assess the exact acceptance criteria in the dispatched packet against active factory policy, role guidance, CLI defaults, and existing tests; do not modify files.",
+  "work_item": "FACTORY-MODELS"
+}

@@ -1,0 +1,17 @@
+{
+  "agent": "/root/archreview",
+  "architecture": "The archive view keeps separate in-memory search and episode result sets and page indices. It reuses bounded server results and validates NTS aliases and exact URLs before rendering. The shared player and media resolution paths remain separate from browsing.",
+  "at": "2026-12-30T00:01:13+00:00",
+  "attempt": 1,
+  "candidate_commit": "c4fc5beb2de9429fb20a101b568332ad97a37f2c",
+  "complexity": "The state additions are small and localized to archive browsing. Separate search and episode pages preserve the prior search context without introducing new dependencies or API scope.",
+  "correctness": "Inspected the product diff from 59b8928 through the exact candidate. Pagination bounds rendered rows to five; stale show responses are guarded by archiveSerial; Back restores search state; browsing actions do not mutate audio. No code defect found in the reviewed scope.",
+  "findings": [],
+  "recommendation": "ACCEPT",
+  "requirements": "The candidate implements five-row local pagination, compact result rows, show/episode distinction, selected-item details, NTS links, and Back navigation that retains the search query and page. Search and show navigation do not call player selection or playback controls. Real host rendering remains for Verify.",
+  "role": "Review",
+  "run_id": "run-2cda61af7098",
+  "security": "NTS results are rendered with textContent; safeItem constrains aliases and requires the exact https://www.nts.live URL shape. No media-origin, CSP, signed-URL, or API-bound changes were found in the DIAL-014 archive UI changes.",
+  "tests": "Inspected the candidate's added delivered-script harness coverage for pagination, Back preservation, stale show responses, details, NTS links, and unchanged audio source/play/pause counts. I did not independently run tests. Verify must supply the required realistic narrow and desktop render evidence.",
+  "work_item": "DIAL-014"
+}
